@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STATICSHOP - Best Tools & Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #36cfff;
+            --primary-rgba: rgba(54, 207, 255, 0.12);
+            --primary-glow: rgba(54, 207, 255, 0.35);
+            --primary-dark: #2ab8e6;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(20, 20, 35, 0.6);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--dark-bg);
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--primary-rgba) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, var(--primary-rgba) 0%, transparent 25%);
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(to bottom, #111, #000);
+            border-bottom: 2px solid var(--primary);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1480px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 12px rgba(54,207,255,0.6);
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+        .logo span { color: #fff; }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+        nav a {
+            color: #aaa;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: color .3s;
+            position: relative;
+        }
+        nav a:hover, nav a.active { color: var(--primary); }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 0;
+            background: var(--primary);
+            transition: width .4s ease;
+        }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .search-container { position: relative; }
+        .search-container input {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 12px 50px 12px 18px;
+            border-radius: 30px;
+            width: 340px;
+            font-size: 1em;
+            outline: none;
+            transition: all .35s;
+        }
+        .search-container input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(54,207,255,0.35);
+            width: 380px;
+        }
+        .search-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            font-size: 1.4em;
+            pointer-events: none;
+        }
+        .cart-wrapper { position: relative; cursor: pointer; }
+        .cart-icon { font-size: 2em; color: #aaa; transition: color .3s; }
+        .cart-wrapper:hover .cart-icon { color: var(--primary); }
+        .cart-badge {
+            position: absolute;
+            top: -10px;
+            right: -12px;
+            background: var(--primary);
+            color: #000;
+            font-size: 0.8em;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .account-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .3s;
+        }
+        .account-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* Hero */
+        .hero-section {
+            text-align: center;
+            padding: 100px 20px 80px;
+        }
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3.2em, 8vw, 5.2em);
+            margin: 0;
+            color: var(--primary);
+            text-shadow: 0 0 25px rgba(54,207,255,0.7);
+        }
+        .hero-subtitle {
+            font-size: 1.6em;
+            color: #aaa;
+            margin: 25px 0 60px;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 30px 25px;
+            width: 220px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: all .4s;
+        }
+        .stat-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(54,207,255,0.25);
+            border-color: var(--primary);
+        }
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .stat-label {
+            color: #888;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+        }
+
+        /* Products */
+        .category-section {
+            margin: 100px auto;
+            max-width: 1480px;
+            padding: 0 30px;
+        }
+        .category-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3em;
+            color: var(--primary);
+            margin-bottom: 60px;
+            text-shadow: 0 0 18px rgba(54,207,255,0.45);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        .product-card {
+            background: rgba(30,30,45,0.4);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #222;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: all .4s ease;
+            backdrop-filter: blur(4px);
+        }
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(54,207,255,0.3);
+            border-color: var(--primary);
+        }
+        .product-image-container {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #0f111a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform .6s ease;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+        .product-card-content {
+            padding: 24px;
+            text-align: center;
+        }
+        .product-title {
+            font-size: 1.45em;
+            margin: 0 0 12px;
+            color: #fff;
+        }
+        .product-price {
+            margin: 18px 0;
+        }
+        .price-current {
+            color: var(--primary);
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .price-old {
+            text-decoration: line-through;
+            color: #777;
+            margin-left: 12px;
+            font-size: 1.3em;
+        }
+        .product-stock {
+            color: #00ff9d;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        .btn-details {
+            background: var(--primary);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            transition: all .3s;
+        }
+        .btn-details:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            border-top: 1px solid #222;
+            padding: 60px 30px 40px;
+            text-align: center;
+            color: #777;
+            margin-top: 100px;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 900px) {
+            .header-container { flex-direction: column; gap: 20px; padding: 20px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 25px; }
+            .search-container input { width: 100%; max-width: 420px; }
+            .search-container input:focus { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html" class="logo">STATIC<span>SHOP</span></a>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="status.html">Status</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="search-container">
+                <input type="text" placeholder="Search products, boosts, tools...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="cart-wrapper">
+                <div class="cart-icon">🛒</div>
+                <div class="cart-badge">0</div>
+            </div>
+            <button class="account-btn">Login / Register</button>
+        </div>
+    </div>
+</header>
+
+<div class="hero-section">
+    <h1 class="hero-title">Welcome to StaticShop!</h1>
+    <p class="hero-subtitle">Your #1 Source for Premium Discord Boosts, Custom Bots & Powerful Tools</p>
+</div>
+
+<div class="stats-container">
+    <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Products Sold</div></div>
+    <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Total Customers</div></div>
+    <div class="stat-card"><div class="stat-number">5+</div><div class="stat-label">Reviews</div></div>
+    <div class="stat-card"><div class="stat-number">4.2</div><div class="stat-label">Average Rating</div></div>
+</div>
+
+<div class="category-section">
+    <h2 class="category-title">Discord Boosts</h2>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/jtlmfi.gif" alt="14x 1 Month Nitro Boost">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">14x 1 Month Boost</h3>
+                <div class="product-price">
+                    <span class="price-current">$7</span>
+                    <span class="price-old">$14</span>
+                </div>
+                <div class="product-stock">2 In Stock</div>
+                <button class="btn-details">View Details →</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/jtlmfi.gif" alt="14x 3 Months Nitro Boost">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">14x 3 Months Boost</h3>
+                <div class="product-price">
+                    <span class="price-current">$10</span>
+                    <span class="price-old">$28</span>
+                </div>
+                <div class="product-stock">In Stock</div>
+                <button class="btn-details">View Details →</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/auv33c.jpg" alt="Coming Soon Product">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">Coming Soon</h3>
+                <div class="product-price">
+                    <span class="price-current">Coming Soon</span>
+                </div>
+                <div class="product-stock">No-Stock</div>
+                <button class="btn-details">Notify Me</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/auv33c.jpg" alt="Coming Soon Product">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">Coming Soon</h3>
+                <div class="product-price">
+                    <span class="price-current">Coming Soon</span>
+                </div>
+                <div class="product-stock">No-Stock</div>
+                <button class="btn-details">Notify Me</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="category-section">
+    <h2 class="category-title">Discord Tools & Bots</h2>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/yxtkhf.gif" alt="Advanced Ticket Bot">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">Advanced Ticket Bot</h3>
+                <div class="product-price">
+                    <span class="price-current">$5</span>
+                </div>
+                <div class="product-stock">In Stock</div>
+                <button class="btn-details">View Details →</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/yxtkhf.gif" alt="Queue System Bot">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">Queue System Bot</h3>
+                <div class="product-price">
+                    <span class="price-current">$5</span>
+                </div>
+                <div class="product-stock">In Stock</div>
+                <button class="btn-details">View Details →</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/yxtkhf.gif" alt="Gambling Bot">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">Gambling Bot</h3>
+                <div class="product-price">
+                    <span class="price-current">$7</span>
+                </div>
+                <div class="product-stock">In Stock</div>
+                <button class="btn-details">View Details →</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image-container">
+                <img src="https://files.catbox.moe/ruhna4.gif" alt="Auto Boost Bot">
+            </div>
+            <div class="product-card-content">
+                <h3 class="product-title">Boost Bot</h3>
+                <div class="product-price">
+                    <span class="price-current">$4.99 – $45</span>
+                </div>
+                <div class="product-stock">In Stock</div>
+                <button class="btn-details">View Details →</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 StaticShop • All Rights Reserved</p>
+    <p><a href="#">Terms of Service</a> • <a href="#">Privacy Policy</a> • <a href="#">Contact</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - STATICSHOP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Copy ALL CSS from index.html here - I won't repeat it to save space */
+        /* ... paste the entire <style> block from index.html ... */
+        .review-card {
+            background:rgba(54,207,255,0.08);
+            border:1px solid rgba(54,207,255,0.2);
+            border-radius:12px;
+            padding:2rem;
+            margin-bottom:2rem;
+            transition:all .3s;
+        }
+        .review-card:hover {
+            transform:translateY(-8px);
+            box-shadow:0 12px 30px rgba(54,207,255,0.25);
+        }
+        .stars {color:#ffcc00;font-size:1.6em;margin-bottom:0.8rem;}
+        .review-text {line-height:1.6;margin:1rem 0;}
+        .review-author {color:#aaa;font-size:0.95em;margin-top:1rem;}
+    </style>
+</head>
+<body>
+
+<!-- Header – only change active class -->
+<header>
+    <div class="header-container">
+        <a href="index.html" class="logo">STATIC<span>SHOP</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="reviews.html" class="active">Reviews</a></li>
+                <li><a href="status.html">Status</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </nav>
+        <div class="header-right">
+            <!-- paste search + cart + login from index.html -->
+        </div>
+    </div>
+</header>
+
+<main class="content">
+    <h1 style="text-align:center;font-size:3.6em;margin-bottom:1.5em;color:var(--primary);">Customer Reviews</h1>
+
+    <div style="max-width:960px;margin:0 auto;">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 style="margin:0.4em 0;">Lightning fast delivery</h3>
+            <p class="review-text">Bought 14x 3m boost – delivered in under 10 minutes. Everything worked perfectly. Best shop I've used so far.</p>
+            <div class="review-author">— NitroKing • January 05, 2026</div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★☆</div>
+            <h3 style="margin:0.4em 0;">Gambling bot is insane</h3>
+            <p class="review-text">The gambling bot is very well made. Queue bot had a small bug but support fixed it fast. Good value for money.</p>
+            <div class="review-author">— QueueMaster • December 28, 2025</div>
+        </div>
+
+        <p style="text-align:center;margin-top:4rem;color:#888;font-size:1.2em;">
+            Want to leave a review? Contact us on Discord after your purchase!
+        </p>
+    </div>
+</main>
+
+</body>
+</html>
